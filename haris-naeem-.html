@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARIS NAEEM — Game Zone</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --neon:#00F5FF;--neon2:#FF006E;--neon3:#ADFF2F;
+  --dark:#050810;--dark2:#080D1A;--dark3:#0D1424;
+  --card:#0A1020;--border:rgba(0,245,255,0.15);
+  --text:#E0EAF5;--muted:#6A8AAA;
+  --grad:linear-gradient(135deg,#00F5FF,#FF006E);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden;cursor:default}
+
+/* CUSTOM CURSOR */
+body{cursor:none}
+#cursor{position:fixed;width:12px;height:12px;background:var(--neon);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s;box-shadow:0 0 10px var(--neon),0 0 20px var(--neon)}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(0,245,255,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s ease,width 0.2s,height 0.2s}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:fadeUp 0.5s ease forwards}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:rgba(5,8,16,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:0.08em;cursor:pointer}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--neon);transition:width 0.3s}
+.nav-links a:hover{color:var(--neon)}
+.nav-links a:hover::after{width:100%}
+.nav-btn{font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;color:var(--dark);background:var(--neon);padding:0.5rem 1.2rem;border:none;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.2s;text-transform:uppercase}
+.nav-btn:hover{background:var(--neon2);transform:translateY(-2px)}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:0.4}
+
+/* GRID BACKGROUND */
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+/* ======= HOME PAGE ======= */
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:70px}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&q=90') center/cover no-repeat;filter:brightness(0.25) saturate(1.5)}
+.hero-glow{position:absolute;top:20%;left:15%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,255,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:10%;right:10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,110,0.1) 0%,transparent 70%);pointer-events:none}
+.grid-bg-hero{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;padding:0 6%;max-width:800px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.75rem;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--neon);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';display:inline-block;width:30px;height:1px;background:var(--neon)}
+.hero-title{font-family:'Orbitron',monospace;font-size:clamp(3rem,7vw,6rem);font-weight:900;line-height:0.95;letter-spacing:-0.02em;margin-bottom:0.5rem}
+.hero-title .line1{display:block;color:#fff}
+.hero-title .line2{display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title .line3{display:block;color:rgba(255,255,255,0.15);-webkit-text-stroke:1px rgba(255,255,255,0.2);font-size:0.95em}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:500px;margin:1.5rem 0 2.5rem;line-height:1.7;font-weight:400}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-neon{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.9rem 2rem;border:none;cursor:pointer;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);transition:all 0.25s}
+.btn-neon.primary{background:var(--neon);color:var(--dark);box-shadow:0 0 20px rgba(0,245,255,0.4)}
+.btn-neon.primary:hover{background:#fff;box-shadow:0 0 30px rgba(0,245,255,0.7);transform:translateY(-3px)}
+.btn-neon.secondary{background:transparent;color:var(--neon);border:1px solid var(--neon)}
+.btn-neon.secondary:hover{background:rgba(0,245,255,0.1);transform:translateY(-3px)}
+.hero-stats{position:absolute;bottom:3rem;right:6%;z-index:2;display:flex;gap:3rem}
+.stat{text-align:center}
+.stat-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem}
+.scroll-hint{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* SECTION STYLES */
+.section{padding:6rem 5%;position:relative}
+.s-label{font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--neon);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem}
+.s-label::before{content:'//';opacity:0.5}
+.s-title{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.5rem}
+.s-title span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.view-more{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--neon);cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid rgba(0,245,255,0.3);padding-bottom:2px;transition:color 0.2s}
+.view-more:hover{color:#fff}
+
+/* FEATURED GAMES */
+.featured-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:1.5rem}
+.game-card{border-radius:4px;overflow:hidden;position:relative;cursor:pointer;background:var(--card);border:1px solid var(--border);transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;group:true}
+.game-card:hover{transform:translateY(-6px);border-color:var(--neon);box-shadow:0 0 20px rgba(0,245,255,0.15),0 20px 40px rgba(0,0,0,0.5)}
+.game-card.featured{grid-row:span 2}
+.game-img{width:100%;height:260px;object-fit:cover;display:block;transition:transform 0.5s}
+.game-card.featured .game-img{height:420px}
+.game-card:hover .game-img{transform:scale(1.05)}
+.game-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,16,0.95) 0%,rgba(5,8,16,0.4) 50%,transparent 100%)}
+.game-badge{position:absolute;top:1rem;left:1rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;padding:0.3rem 0.75rem;border-radius:2px}
+.badge-hot{background:var(--neon2);color:#fff}
+.badge-new{background:var(--neon);color:var(--dark)}
+.badge-top{background:var(--neon3);color:var(--dark)}
+.game-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem}
+.game-genre{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--neon);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.4rem}
+.game-title{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:0.5rem}
+.game-card.featured .game-title{font-size:1.5rem}
+.game-meta{display:flex;align-items:center;gap:1rem}
+.game-rating{display:flex;align-items:center;gap:0.3rem;font-size:0.8rem;color:#FFD700}
+.game-players{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted)}
+.game-desc{font-size:0.85rem;color:rgba(224,234,245,0.7);line-height:1.6;margin-top:0.5rem;display:none}
+.game-card.featured .game-desc{display:block}
+.play-btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Orbitron',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;color:var(--dark);background:var(--neon);padding:0.5rem 1rem;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);margin-top:0.75rem;cursor:pointer;transition:all 0.2s;border:none}
+.play-btn:hover{background:#fff;transform:scale(1.05)}
+
+/* GENRES */
+.genres-dark{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.genres-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.genre-card{background:var(--dark3);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:all 0.25s;text-decoration:none;display:flex;flex-direction:column}
+.genre-card:hover{border-color:var(--neon);transform:translateY(-4px);box-shadow:0 0 15px rgba(0,245,255,0.1)}
+.genre-img{width:100%;height:100px;object-fit:cover;transition:transform 0.3s}
+.genre-card:hover .genre-img{transform:scale(1.08)}
+.genre-body{padding:0.9rem 1rem}
+.genre-icon{font-size:1.2rem;margin-bottom:0.3rem;display:block}
+.genre-name{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;color:#fff;letter-spacing:0.05em}
+.genre-count{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);margin-top:0.2rem}
+
+/* REVIEWS GRID */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:all 0.3s}
+.review-card:hover{border-color:rgba(0,245,255,0.4);box-shadow:0 8px 30px rgba(0,0,0,0.4),0 0 15px rgba(0,245,255,0.08);transform:translateY(-4px)}
+.review-img{width:100%;height:180px;object-fit:cover;display:block;transition:transform 0.4s}
+.review-card:hover .review-img{transform:scale(1.04)}
+.review-body{padding:1.25rem}
+.review-tags{display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap}
+.review-tag{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;padding:0.2rem 0.6rem;border-radius:2px;background:rgba(0,245,255,0.1);color:var(--neon);border:1px solid rgba(0,245,255,0.2)}
+.review-title{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:0.5rem}
+.review-excerpt{font-size:0.85rem;color:var(--muted);line-height:1.7}
+.review-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.review-score{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.review-date{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted)}
+
+/* TICKER */
+.ticker{background:var(--neon);padding:0.6rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:ticker 25s linear infinite;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--dark);letter-spacing:0.15em;font-weight:700}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NEWSLETTER */
+.newsletter{background:var(--dark2);border-top:1px solid var(--border);position:relative;overflow:hidden}
+.nl-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,245,255,0.06) 0%,transparent 70%);pointer-events:none}
+.nl-inner{max-width:580px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.nl-inner .s-label{justify-content:center}
+.nl-inner .s-title{color:#fff}
+.nl-inner p{color:var(--muted);margin-bottom:2rem;font-size:1rem}
+.nl-form{display:flex;gap:0.75rem;max-width:460px;margin:0 auto}
+.nl-form input{flex:1;padding:0.85rem 1.25rem;border:1px solid var(--border);border-radius:2px;background:rgba(255,255,255,0.05);color:#fff;font-family:'Rajdhani',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s}
+.nl-form input:focus{border-color:var(--neon)}
+.nl-form input::placeholder{color:var(--muted)}
+.nl-form button{padding:0.85rem 1.5rem;background:var(--neon);color:var(--dark);font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;border:none;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.2s;white-space:nowrap;text-transform:uppercase}
+.nl-form button:hover{background:#fff;transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:#030609;border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .nav-logo{font-size:1.3rem;display:inline-block;margin-bottom:1rem}
+.footer-brand p{font-size:0.875rem;color:var(--muted);line-height:1.7;max-width:280px}
+.footer-col h4{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;color:#fff;letter-spacing:0.1em;margin-bottom:1.2rem;text-transform:uppercase}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.footer-col a{font-size:0.875rem;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 0.2s}
+.footer-col a:hover{color:var(--neon)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:rgba(106,138,170,0.5)}
+.footer-socials{display:flex;gap:0.75rem}
+.footer-socials a{width:36px;height:36px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;text-decoration:none;transition:all 0.2s}
+.footer-socials a:hover{border-color:var(--neon);background:rgba(0,245,255,0.1)}
+
+/* ======= PAGE 2: GAME DETAIL ======= */
+.game-detail-hero{height:520px;position:relative;overflow:hidden}
+.game-detail-hero img{width:100%;height:100%;object-fit:cover}
+.gdh-overlay{position:absolute;inset:0;background:linear-gradient(to top,var(--dark) 0%,rgba(5,8,16,0.5) 50%,rgba(5,8,16,0.2) 100%)}
+.gdh-content{position:absolute;bottom:0;left:0;right:0;padding:3rem 6%}
+.gdh-tags{display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.gdh-tag{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;padding:0.3rem 0.8rem;background:rgba(0,245,255,0.15);color:var(--neon);border:1px solid rgba(0,245,255,0.3);border-radius:2px}
+.gdh-title{font-family:'Orbitron',monospace;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:#fff;line-height:1;margin-bottom:1rem;letter-spacing:-0.02em}
+.gdh-meta{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.gdh-meta span{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--muted)}
+.gdh-meta .score{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.back-btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--neon);cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;padding:0.75rem 1.5rem;border:1px solid rgba(0,245,255,0.3);background:rgba(0,245,255,0.05);margin:2rem 5% 0;transition:all 0.2s;border-radius:2px}
+.back-btn:hover{background:rgba(0,245,255,0.15);border-color:var(--neon)}
+.detail-body{display:grid;grid-template-columns:1fr 320px;gap:3rem;padding:3rem 5%;max-width:1300px;margin:0 auto}
+.detail-content h2{font-family:'Orbitron',monospace;font-size:1.3rem;color:#fff;margin:2rem 0 1rem;border-left:3px solid var(--neon);padding-left:1rem}
+.detail-content p{color:var(--muted);line-height:1.9;margin-bottom:1.25rem;font-size:0.95rem}
+.detail-content .highlight-box{background:var(--dark3);border:1px solid var(--border);border-left:3px solid var(--neon);padding:1.25rem 1.5rem;margin:1.5rem 0;border-radius:0 4px 4px 0}
+.detail-content .highlight-box strong{display:block;font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--neon);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem}
+.detail-img{width:100%;border-radius:4px;margin:1.5rem 0;object-fit:cover}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+.pros,.cons{background:var(--dark3);border:1px solid var(--border);border-radius:4px;padding:1.25rem}
+.pros{border-top:2px solid var(--neon3)}
+.cons{border-top:2px solid var(--neon2)}
+.pros h4,.cons h4{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;margin-bottom:0.75rem;letter-spacing:0.05em}
+.pros h4{color:var(--neon3)}
+.cons h4{color:var(--neon2)}
+.pros li,.cons li{font-size:0.85rem;color:var(--muted);margin-bottom:0.4rem;list-style:none;padding-left:1rem;position:relative}
+.pros li::before{content:'✓';position:absolute;left:0;color:var(--neon3);font-size:0.75rem}
+.cons li::before{content:'✗';position:absolute;left:0;color:var(--neon2);font-size:0.75rem}
+.detail-sidebar{}
+.sidebar-score-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2rem;text-align:center;margin-bottom:1.5rem}
+.sidebar-score-card .big-score{font-family:'Orbitron',monospace;font-size:4rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.sidebar-score-card .score-label{font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.25rem}
+.score-bars{margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem}
+.score-bar-item{display:flex;flex-direction:column;gap:0.3rem}
+.score-bar-label{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted)}
+.score-bar-track{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--neon),var(--neon2));transition:width 1s ease}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.25rem;margin-bottom:1.5rem}
+.info-card h4{font-family:'Orbitron',monospace;font-size:0.75rem;color:#fff;letter-spacing:0.05em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.85rem}
+.info-row:last-child{border:none}
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{color:#fff;font-weight:600}
+.related-game{display:flex;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1rem;margin-bottom:1rem;cursor:pointer;transition:all 0.2s}
+.related-game:hover{border-color:rgba(0,245,255,0.4)}
+.related-game img{width:70px;height:70px;object-fit:cover;border-radius:3px;flex-shrink:0}
+.related-game-info .rg-title{font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;color:#fff;margin-bottom:0.3rem}
+.related-game-info .rg-score{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--neon)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.featured-grid{grid-template-columns:1fr 1fr}.game-card.featured{grid-row:auto}.genres-grid{grid-template-columns:repeat(3,1fr)}.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}.detail-body{grid-template-columns:1fr}.detail-sidebar{order:-1}}
+@media(max-width:768px){nav .nav-links{display:none}.featured-grid{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}.genres-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}.hero-stats{position:static;margin-top:3rem;justify-content:flex-start}.nl-form{flex-direction:column}.pros-cons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">HARIS<span style="-webkit-text-fill-color:var(--neon2);background:none">NAEEM</span>.GG</span>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showGame('elden')">Reviews</a></li>
+    <li><a onclick="showGame('cyberpunk')">Features</a></li>
+    <li><a onclick="showPage('home')">Esports</a></li>
+    <li><a onclick="showPage('home')">Deals</a></li>
+  </ul>
+  <button class="nav-btn" onclick="showGame('elden')">Play Now ▶</button>
+</nav>
+
+<!-- =========== PAGE: HOME =========== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="grid-bg-hero"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Haris Naeem's Game Zone</div>
+      <h1 class="hero-title">
+        <span class="line1">LEVEL</span>
+        <span class="line2">UP YOUR</span>
+        <span class="line3">GAME</span>
+      </h1>
+      <p class="hero-sub">Reviews, guides, and gaming news for serious players. No fluff — just the intel you need to dominate.</p>
+      <div class="hero-btns">
+        <button class="btn-neon primary" onclick="showGame('elden')">Explore Reviews</button>
+        <button class="btn-neon secondary" onclick="showGame('cyberpunk')">Latest Features</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Games Reviewed</div></div>
+        <div class="stat"><div class="stat-num">50K</div><div class="stat-label">Players Monthly</div></div>
+        <div class="stat"><div class="stat-num">8yr</div><div class="stat-label">Gaming Expertise</div></div>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; scroll</div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">⚡ ELDEN RING DLC OUT NOW &nbsp;&nbsp;|&nbsp;&nbsp; GTA VI RELEASE DATE CONFIRMED &nbsp;&nbsp;|&nbsp;&nbsp; BEST GAMING MONITORS 2026 &nbsp;&nbsp;|&nbsp;&nbsp; HARIS NAEEM REVIEWS WEEKLY &nbsp;&nbsp;|&nbsp;&nbsp; ESPORTS WORLD CUP LIVE &nbsp;&nbsp;|&nbsp;&nbsp; ⚡ ELDEN RING DLC OUT NOW &nbsp;&nbsp;|&nbsp;&nbsp; GTA VI RELEASE DATE CONFIRMED &nbsp;&nbsp;|&nbsp;&nbsp; BEST GAMING MONITORS 2026 &nbsp;&nbsp;|&nbsp;&nbsp; HARIS NAEEM REVIEWS WEEKLY &nbsp;&nbsp;|&nbsp;&nbsp; ESPORTS WORLD CUP LIVE &nbsp;&nbsp;|&nbsp;&nbsp;</div>
+  </div>
+
+  <!-- FEATURED GAMES -->
+  <section class="section">
+    <div class="s-header">
+      <div>
+        <div class="s-label">Featured</div>
+        <h2 class="s-title">Top <span>Picks</span></h2>
+      </div>
+      <span class="view-more" onclick="showGame('elden')">View All →</span>
+    </div>
+    <div class="featured-grid">
+
+      <div class="game-card featured" onclick="showGame('elden')">
+        <img class="game-img" src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800&q=85" alt="Elden Ring">
+        <div class="game-overlay"></div>
+        <span class="game-badge badge-hot">🔥 HOT</span>
+        <div class="game-info">
+          <div class="game-genre">Action RPG</div>
+          <div class="game-title">Elden Ring: Shadow of the Erdtree</div>
+          <div class="game-desc">The most anticipated expansion in FromSoftware history delivers a vast new world, brutal bosses, and legendary weapons that redefine the Lands Between.</div>
+          <div class="game-meta">
+            <div class="game-rating">★★★★★ <span style="color:var(--muted);font-size:0.75rem">9.8</span></div>
+            <div class="game-players">2.4M players</div>
+          </div>
+          <button class="play-btn">▶ Read Review</button>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="showGame('cyberpunk')">
+        <img class="game-img" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&q=85" alt="Cyberpunk">
+        <div class="game-overlay"></div>
+        <span class="game-badge badge-new">NEW</span>
+        <div class="game-info">
+          <div class="game-genre">Open World</div>
+          <div class="game-title">Cyberpunk 2077: PL 2.0</div>
+          <div class="game-meta">
+            <div class="game-rating">★★★★☆ <span style="color:var(--muted);font-size:0.75rem">9.1</span></div>
+          </div>
+          <button class="play-btn">▶ Review</button>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="showGame('fps')">
+        <img class="game-img" src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500&q=85" alt="FPS Game">
+        <div class="game-overlay"></div>
+        <span class="game-badge badge-top">TOP</span>
+        <div class="game-info">
+          <div class="game-genre">FPS Shooter</div>
+          <div class="game-title">Valorant Champions 2026</div>
+          <div class="game-meta">
+            <div class="game-rating">★★★★★ <span style="color:var(--muted);font-size:0.75rem">9.4</span></div>
+          </div>
+          <button class="play-btn">▶ Review</button>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="showGame('racing')">
+        <img class="game-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Racing">
+        <div class="game-overlay"></div>
+        <div class="game-info">
+          <div class="game-genre">Racing</div>
+          <div class="game-title">Forza Horizon 6</div>
+          <div class="game-meta">
+            <div class="game-rating">★★★★☆ <span style="color:var(--muted);font-size:0.75rem">8.9</span></div>
+          </div>
+          <button class="play-btn">▶ Review</button>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="showGame('cyberpunk')">
+        <img class="game-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&q=85" alt="RPG">
+        <div class="game-overlay"></div>
+        <div class="game-info">
+          <div class="game-genre">RPG</div>
+          <div class="game-title">Baldur's Gate 3: Season 2</div>
+          <div class="game-meta">
+            <div class="game-rating">★★★★★ <span style="color:var(--muted);font-size:0.75rem">9.6</span></div>
+          </div>
+          <button class="play-btn">▶ Review</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GENRES -->
+  <section class="section genres-dark">
+    <div class="s-header">
+      <div>
+        <div class="s-label">Categories</div>
+        <h2 class="s-title">Browse by <span>Genre</span></h2>
+      </div>
+    </div>
+    <div class="genres-grid">
+      <div class="genre-card" onclick="showGame('fps')">
+        <img class="genre-img" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&q=80" alt="FPS">
+        <div class="genre-body"><span class="genre-icon">🎯</span><div class="genre-name">FPS / Shooter</div><div class="genre-count">48 games</div></div>
+      </div>
+      <div class="genre-card" onclick="showGame('elden')">
+        <img class="genre-img" src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=300&q=80" alt="RPG">
+        <div class="genre-body"><span class="genre-icon">⚔️</span><div class="genre-name">Action RPG</div><div class="genre-count">62 games</div></div>
+      </div>
+      <div class="genre-card" onclick="showGame('racing')">
+        <img class="genre-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=80" alt="Racing">
+        <div class="genre-body"><span class="genre-icon">🏎️</span><div class="genre-name">Racing</div><div class="genre-count">29 games</div></div>
+      </div>
+      <div class="genre-card" onclick="showGame('cyberpunk')">
+        <img class="genre-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&q=80" alt="Open World">
+        <div class="genre-body"><span class="genre-icon">🌍</span><div class="genre-name">Open World</div><div class="genre-count">37 games</div></div>
+      </div>
+      <div class="genre-card" onclick="showGame('fps')">
+        <img class="genre-img" src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=300&q=80" alt="Esports">
+        <div class="genre-body"><span class="genre-icon">🏆</span><div class="genre-name">Esports</div><div class="genre-count">21 games</div></div>
+      </div>
+      <div class="genre-card" onclick="showGame('elden')">
+        <img class="genre-img" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&q=80" alt="Strategy">
+        <div class="genre-body"><span class="genre-icon">🧠</span><div class="genre-name">Strategy</div><div class="genre-count">33 games</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST REVIEWS -->
+  <section class="section">
+    <div class="s-header">
+      <div>
+        <div class="s-label">Latest</div>
+        <h2 class="s-title">Recent <span>Reviews</span></h2>
+      </div>
+      <span class="view-more" onclick="showGame('fps')">All Reviews →</span>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card" onclick="showGame('fps')">
+        <img class="review-img" src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&q=85" alt="Valorant">
+        <div class="review-body">
+          <div class="review-tags"><span class="review-tag">FPS</span><span class="review-tag">Esports</span></div>
+          <div class="review-title">Valorant Champions 2026: Still the King of Tactical Shooters?</div>
+          <div class="review-excerpt">After four years, Riot's flagship shooter remains the benchmark for competitive play with the best ranked system in the genre.</div>
+          <div class="review-footer"><span class="review-score">9.4</span><span class="review-date">June 6, 2026</span></div>
+        </div>
+      </div>
+      <div class="review-card" onclick="showGame('racing')">
+        <img class="review-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85" alt="Racing game">
+        <div class="review-body">
+          <div class="review-tags"><span class="review-tag">Racing</span><span class="review-tag">Simulation</span></div>
+          <div class="review-title">Forza Horizon 6: The Open World Racing Fantasy, Perfected</div>
+          <div class="review-excerpt">Set across a breathtaking fictional Japan, FH6 delivers the most visually stunning racing game ever made on PC and Xbox Series X.</div>
+          <div class="review-footer"><span class="review-score">8.9</span><span class="review-date">June 3, 2026</span></div>
+        </div>
+      </div>
+      <div class="review-card" onclick="showGame('cyberpunk')">
+        <img class="review-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=85" alt="RPG">
+        <div class="review-body">
+          <div class="review-tags"><span class="review-tag">RPG</span><span class="review-tag">Open World</span></div>
+          <div class="review-title">Cyberpunk 2077 2.0: CDPR's Stunning Comeback Story Complete</div>
+          <div class="review-excerpt">With Phantom Liberty and 2.0 updates, Night City finally delivers on its original promise — and then some. This is now a masterpiece.</div>
+          <div class="review-footer"><span class="review-score">9.1</span><span class="review-date">May 30, 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter">
+    <div class="nl-glow"></div>
+    <div class="nl-inner">
+      <div class="s-label">Newsletter</div>
+      <h2 class="s-title">Level Up Your <span>Feed</span></h2>
+      <p>Weekly game reviews, pro tips, and gaming deals — straight to your inbox. No spam. Just good games.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="your@email.com">
+        <button type="button">Subscribe ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">HARIS<span style="-webkit-text-fill-color:var(--neon2);background:none">NAEEM</span>.GG</div>
+        <p>Pakistan's sharpest gaming voice. Covering the latest releases, esports, and tech since 2018.</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a onclick="showGame('elden')">Reviews</a></li><li><a onclick="showGame('cyberpunk')">Features</a></li><li><a onclick="showPage('home')">Esports</a></li><li><a onclick="showPage('home')">Guides</a></li></ul></div>
+      <div class="footer-col"><h4>Genres</h4><ul><li><a onclick="showGame('fps')">FPS / Shooter</a></li><li><a onclick="showGame('elden')">Action RPG</a></li><li><a onclick="showGame('racing')">Racing</a></li><li><a onclick="showGame('cyberpunk')">Open World</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul><li><a>Haris Naeem</a></li><li><a>Contact</a></li><li><a>Privacy Policy</a></li><li><a>Advertise</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HarisNaeem.GG — All Rights Reserved</span>
+      <div class="footer-socials"><a title="YouTube">▶</a><a title="Twitter">𝕏</a><a title="Twitch">🎮</a><a title="Discord">💬</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- =========== PAGE: GAME DETAIL =========== -->
+<div class="page" id="page-game">
+  <span class="back-btn" onclick="showPage('home')">← Back to Home</span>
+  <div id="game-hero-wrap"></div>
+  <div class="detail-body">
+    <div class="detail-content" id="game-main-content"></div>
+    <aside class="detail-sidebar" id="game-sidebar"></aside>
+  </div>
+</div>
+
+<script>
+// Custom cursor
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},60)});
+document.addEventListener('mousedown',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='48px';ring.style.height='48px'});
+document.addEventListener('mouseup',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px'});
+
+// GAME DATA
+const games={
+  elden:{
+    img:'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=1400&q=90',
+    tags:['Action RPG','FromSoftware','2024'],
+    title:'Elden Ring: Shadow of the Erdtree',
+    score:'9.8',developer:'FromSoftware',publisher:'Bandai Namco',platform:'PC / PS5 / Xbox',released:'June 21, 2024',genre:'Action RPG',
+    ratings:{Gameplay:97,Graphics:93,Story:91,Sound:95,Value:90},
+    content:`<p>Shadow of the Erdtree is the expansion fans waited two years for — and somehow, impossibly, it exceeds every expectation. FromSoftware has crafted a DLC that feels like a complete second game in scope, artistry, and difficulty.</p>
+    <h2>A World Beyond Imagination</h2>
+    <p>The Land of Shadow is among the most visually stunning environments FromSoftware has ever created. Vast plains of golden grass, ruined cathedrals half-swallowed by ancient trees, and underground realms that glow with an eerie, melancholic beauty. Every corner rewards exploration.</p>
+    <div class="highlight-box"><strong>✦ Haris's Take</strong>I spent 60 hours in the DLC and still discovered new areas on hour 58. The density of content here is unmatched in any expansion I've reviewed in eight years of coverage.</div>
+    <img class="detail-img" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&q=85" alt="Game world" style="height:340px">
+    <h2>Boss Design at Its Absolute Peak</h2>
+    <p>The expansion introduces 10 major bosses, each more inventive than the last. Messmer the Impaler stands as arguably the finest boss encounter in the entire Soulsborne catalog — a multi-phase duel that demands mastery of every mechanic the game has taught you over 100+ hours.</p>
+    <div class="pros-cons">
+      <div class="pros"><h4>PROS</h4><ul><li>Breathtaking world design</li><li>Best boss fights in series history</li><li>100+ hours of content</li><li>New weapon classes feel fresh</li><li>Outstanding lore expansion</li></ul></div>
+      <div class="cons"><h4>CONS</h4><ul><li>Very demanding for new players</li><li>Some performance issues on PC</li><li>Story requires background knowledge</li></ul></div>
+    </div>`,
+    related:[
+      {key:'cyberpunk',img:'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&q=80',title:"Cyberpunk 2077 2.0",score:'9.1'},
+      {key:'fps',img:'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=200&q=80',title:'Valorant Champions 2026',score:'9.4'},
+      {key:'racing',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80',title:'Forza Horizon 6',score:'8.9'}
+    ]
+  },
+  cyberpunk:{
+    img:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=90',
+    tags:['Open World','CDPR','2077'],
+    title:'Cyberpunk 2077: The 2.0 Redemption',
+    score:'9.1',developer:'CD Projekt Red',publisher:'CD Projekt',platform:'PC / PS5 / Xbox Series',released:'September 26, 2023',genre:'Open World RPG',
+    ratings:{Gameplay:92,Graphics:97,Story:94,Sound:89,Value:93},
+    content:`<p>Few games have had a redemption arc as dramatic as Cyberpunk 2077. After its infamous 2020 launch, CDPR spent three years rebuilding Night City from the ground up — and the result is now one of the greatest open-world games ever made.</p>
+    <h2>Night City, Reborn</h2>
+    <p>The 2.0 overhaul touches everything: the police system, skill trees, cyberware, vehicle combat, and AI behavior. Night City now feels truly alive in a way that wasn't possible at launch. NPCs react dynamically, the economy breathes, and every district has a distinct identity.</p>
+    <div class="highlight-box"><strong>✦ Haris's Take</strong>If you bounced off Cyberpunk at launch, now is the time. The 2.0 update is essentially a different game, and Phantom Liberty is some of the best DLC storytelling I've experienced.</div>
+    <img class="detail-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=900&q=85" alt="Cyberpunk world" style="height:320px">
+    <h2>Phantom Liberty: A Spy Thriller Masterclass</h2>
+    <p>The Dogtown district introduced in Phantom Liberty is a tight, densely packed urban warzone that contrasts brilliantly with Night City's neon sprawl. The DLC's story — involving a rogue NUSA president, a double-crossing spymaster, and V's desperate search for a cure — is mature, unpredictable, and emotionally devastating in its final act.</p>
+    <div class="pros-cons">
+      <div class="pros"><h4>PROS</h4><ul><li>Stunning next-gen visuals</li><li>Outstanding DLC story</li><li>Massive 2.0 gameplay overhaul</li><li>Best RPG writing in years</li></ul></div>
+      <div class="cons"><h4>CONS</h4><ul><li>Still some minor bugs</li><li>Old gen versions removed</li><li>Can't romance everyone</li></ul></div>
+    </div>`,
+    related:[
+      {key:'elden',img:'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=200&q=80',title:'Elden Ring: Shadow of Erdtree',score:'9.8'},
+      {key:'fps',img:'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=200&q=80',title:'Valorant Champions 2026',score:'9.4'},
+      {key:'racing',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80',title:'Forza Horizon 6',score:'8.9'}
+    ]
+  },
+  fps:{
+    img:'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1400&q=90',
+    tags:['FPS','Esports','Riot Games'],
+    title:'Valorant Champions 2026 Season Review',
+    score:'9.4',developer:'Riot Games',publisher:'Riot Games',platform:'PC (Free to Play)',released:'2026 Season Live',genre:'Tactical FPS',
+    ratings:{Gameplay:96,Graphics:88,Esports:99,Sound:87,Value:98},
+    content:`<p>Valorant remains the undisputed king of tactical shooters heading into 2026. With the Champions tournament circuit at its most competitive and a roster of agents that demands genuine strategic depth, Riot's shooter shows no signs of aging.</p>
+    <h2>Why It's Still the Best</h2>
+    <p>The core gunplay in Valorant is exquisitely tuned. Every weapon has a distinct spray pattern, meaningful recoil, and a learning curve that rewards hundreds of hours of practice. Unlike its competitors, Valorant never lets abilities substitute for raw mechanical skill.</p>
+    <div class="highlight-box"><strong>✦ Haris's Take</strong>I've been Diamond rank in Valorant for two years running. The ranked system is the most fair and transparent in the genre — progress feels earned, not given.</div>
+    <img class="detail-img" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&q=85" alt="Esports arena" style="height:320px">
+    <h2>2026 Champions Season</h2>
+    <p>The Champions 2026 tournament circuit has been the most watched esports event of the year. New agents Cipher X and Vortex have shaken up the meta significantly, making this one of the freshest competitive metas the game has seen since Episode 2.</p>
+    <div class="pros-cons">
+      <div class="pros"><h4>PROS</h4><ul><li>Best tactical gunplay anywhere</li><li>Thriving esports ecosystem</li><li>Completely free to play</li><li>Regular content updates</li><li>Outstanding ranked system</li></ul></div>
+      <div class="cons"><h4>CONS</h4><ul><li>Steep learning curve</li><li>Smurfing still an issue</li><li>Cosmetics are expensive</li></ul></div>
+    </div>`,
+    related:[
+      {key:'elden',img:'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=200&q=80',title:'Elden Ring: Shadow of Erdtree',score:'9.8'},
+      {key:'cyberpunk',img:'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&q=80',title:"Cyberpunk 2077 2.0",score:'9.1'},
+      {key:'racing',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80',title:'Forza Horizon 6',score:'8.9'}
+    ]
+  },
+  racing:{
+    img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=90',
+    tags:['Racing','Simulation','Xbox Exclusive'],
+    title:'Forza Horizon 6: Japan Awaits',
+    score:'8.9',developer:'Playground Games',publisher:'Xbox Game Studios',platform:'PC / Xbox Series X',released:'October 10, 2025',genre:'Open World Racing',
+    ratings:{Gameplay:91,Graphics:99,Cars:94,Sound:90,Value:88},
+    content:`<p>Set across a breathtaking recreation of Japan — spanning Hokkaido's snowy highlands, Tokyo's neon-drenched expressways, and the bamboo forests of Kyoto — Forza Horizon 6 is the most visually spectacular racing game ever made, full stop.</p>
+    <h2>Japan as You've Never Driven It</h2>
+    <p>Playground Games spent three years researching Japanese geography, architecture, and culture to create a map that feels genuine rather than touristy. Driving through a torii gate-lined mountain pass at golden hour with a perfectly tuned Nissan GT-R is one of the most beautiful experiences in gaming.</p>
+    <div class="highlight-box"><strong>✦ Haris's Take</strong>I tested this on a 4K OLED monitor and genuinely stopped driving to look at the scenery. The ray-tracing implementation here is the best I've seen in any game.</div>
+    <img class="detail-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85" alt="Racing" style="height:320px">
+    <h2>800 Cars, Zero Padding</h2>
+    <p>The 800-car roster is curated with genuine love for automotive culture. Japanese domestic market legends like the Toyota AE86, Mazda RX-7 FD, and Subaru Impreza 22B sit alongside modern hypercars, each with meticulously modeled interiors and authentic engine sounds recorded on location.</p>
+    <div class="pros-cons">
+      <div class="pros"><h4>PROS</h4><ul><li>Best-looking game ever made</li><li>Incredible car roster</li><li>Authentic Japan recreation</li><li>Excellent multiplayer</li></ul></div>
+      <div class="cons"><h4>CONS</h4><ul><li>Story is thin</li><li>Progression feels slow early</li><li>Some DLC feels essential</li></ul></div>
+    </div>`,
+    related:[
+      {key:'elden',img:'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=200&q=80',title:'Elden Ring: Shadow of Erdtree',score:'9.8'},
+      {key:'cyberpunk',img:'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&q=80',title:"Cyberpunk 2077 2.0",score:'9.1'},
+      {key:'fps',img:'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=200&q=80',title:'Valorant Champions 2026',score:'9.4'}
+    ]
+  }
+};
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showGame(key){
+  const g=games[key]||games.elden;
+  document.getElementById('game-hero-wrap').innerHTML=`
+    <div class="game-detail-hero">
+      <img src="${g.img}" alt="${g.title}">
+      <div class="gdh-overlay"></div>
+      <div class="gdh-content">
+        <div class="gdh-tags">${g.tags.map(t=>`<span class="gdh-tag">${t}</span>`).join('')}</div>
+        <h1 class="gdh-title">${g.title}</h1>
+        <div class="gdh-meta">
+          <span class="score">${g.score}</span>
+          <span>by Haris Naeem</span>
+          <span>·</span>
+          <span>${g.released}</span>
+          <span>·</span>
+          <span>${g.genre}</span>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('game-main-content').innerHTML=g.content;
+  const barItems=Object.entries(g.ratings).map(([k,v])=>`
+    <div class="score-bar-item">
+      <div class="score-bar-label"><span>${k}</span><span>${v}/100</span></div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width:${v}%"></div></div>
+    </div>`).join('');
+  const relatedHTML=g.related.map(r=>`
+    <div class="related-game" onclick="showGame('${r.key}')">
+      <img src="${r.img}" alt="${r.title}">
+      <div class="related-game-info">
+        <div class="rg-title">${r.title}</div>
+        <div class="rg-score">Score: ${r.score}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('game-sidebar').innerHTML=`
+    <div class="sidebar-score-card">
+      <div class="big-score">${g.score}</div>
+      <div class="score-label">Haris's Score / 10</div>
+      <div class="score-bars">${barItems}</div>
+    </div>
+    <div class="info-card">
+      <h4>Game Info</h4>
+      <div class="info-row"><span>Developer</span><span>${g.developer}</span></div>
+      <div class="info-row"><span>Publisher</span><span>${g.publisher}</span></div>
+      <div class="info-row"><span>Platform</span><span>${g.platform}</span></div>
+      <div class="info-row"><span>Genre</span><span>${g.genre}</span></div>
+      <div class="info-row"><span>Released</span><span>${g.released}</span></div>
+    </div>
+    <h4 style="font-family:'Orbitron',monospace;font-size:0.75rem;color:#fff;letter-spacing:0.1em;margin-bottom:1rem;text-transform:uppercase">More Reviews</h4>
+    ${relatedHTML}`;
+  showPage('game');
+  // Animate score bars
+  setTimeout(()=>{document.querySelectorAll('.score-bar-fill').forEach(b=>{b.style.width=b.style.width})},100);
+}
+</script>
+</body>
+</html>
